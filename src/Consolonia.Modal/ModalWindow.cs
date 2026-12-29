@@ -28,9 +28,10 @@ namespace Consolonia.Modal
             AvaloniaProperty.Register<ModalWindow, bool>(nameof(IsCloseButtonVisible), true);
 
         private Size _contentSize;
+        private object _dialogResult;
         private ContentPresenter _partContentPresenter;
 
-        private TaskCompletionSource _taskCompletionSource;
+        private TaskCompletionSource<object> _taskCompletionSource;
 
         static ModalWindow()
         {
@@ -105,17 +106,30 @@ namespace Consolonia.Modal
         {
             ModalHost modalHost = GetModalHost(this);
             modalHost.PopInternal(this);
-            _taskCompletionSource.SetResult();
+            _taskCompletionSource.SetResult(_dialogResult);
+        }
+
+        public void CloseModal(object dialogResult)
+        {
+            _dialogResult = dialogResult;
+            CloseModal();
         }
 
         public Task ShowModalAsync(Control parent)
         {
+            return ShowModalAsync<object>(parent);
+        }
+
+        public async Task<TResult> ShowModalAsync<TResult>(Control parent)
+        {
             if (_taskCompletionSource != null)
                 throw new NotImplementedException();
 
-            _taskCompletionSource = new TaskCompletionSource();
+            _dialogResult = null;
+            _taskCompletionSource = new TaskCompletionSource<object>();
             ShowModalInternal(parent);
-            return _taskCompletionSource.Task;
+            object result = await _taskCompletionSource.Task;
+            return result == null ? default : (TResult)result;
         }
 
         private static ModalHost GetModalHost(Visual parent)

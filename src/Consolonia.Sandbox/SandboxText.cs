@@ -51,5 +51,10 @@ namespace Consolonia.Sandbox
         // Text unique to each modal dialog (also proves the size behaviour).
         public const string SmallModalText = "Size is determined by this StackPanel.";
         public const string FullScreenModalText = "Size is just full screen with padding";
+
+        // Modal result indicators shown on the main window.
+        public const string ModalClosedResult = "Confirmed";
+        public const string ModalConfirmedStatus = "Last result: Confirmed";
+        public const string ModalCancelledStatus = "Last result: Cancelled";
     }
 }

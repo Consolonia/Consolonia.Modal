@@ -61,6 +61,20 @@ var modal = new MyModal();
 await modal.ShowModalAsync(this); // 'this' is the parent window or control
 ```
 
+To return a typed result from the modal, pass the value to `CloseModal(result)` inside the modal and await `ShowModalAsync<TResult>`:
+
+```csharp
+// Inside MyModal code-behind:
+private void OnOkClick(object? sender, RoutedEventArgs e) => CloseModal(true);
+private void OnCancelClick(object? sender, RoutedEventArgs e) => CloseModal(false);
+
+// Caller:
+var modal = new MyModal();
+bool confirmed = await modal.ShowModalAsync<bool>(this);
+```
+
+When the modal is dismissed without a result (for example via `Escape` or the header close button), `ShowModalAsync<TResult>` returns `default` (`null` for reference or nullable types).
+
 ## Layout and Alignment
 
 A `ModalWindow` spans the entire parent window by default to provide the modal overlay. The actual "modal box" (the frame with the title and borders) follows the size of the first child and is centered within the `ModalWindow`.

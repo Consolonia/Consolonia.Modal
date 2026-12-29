@@ -18,7 +18,7 @@ namespace Consolonia.Sandbox
 
         private void OnCloseClick(object sender, RoutedEventArgs e)
         {
-            CloseModal();
+            CloseModal(SandboxText.ModalClosedResult);
         }
     }
 }

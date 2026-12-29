@@ -29,15 +29,18 @@ namespace Consolonia.Sandbox.Tests
             // Close the modal.
             await UITest.KeyInput(Key.Tab, Key.Enter);
             await UITest.AssertHasNoText(SandboxText.ModalTitle, SandboxText.SmallModalText);
+            await UITest.AssertHasText(SandboxText.ModalConfirmedStatus);
 
             // Focus must have been restored to the same "Show Modal" button.
             await UITest.KeyInput(Key.Enter);
             await UITest.AssertHasText(SandboxText.ModalTitle, SandboxText.ModalIcon, SandboxText.ModalCommonText,
                 SandboxText.SmallModalText, SandboxText.ModalCloseButton);
 
-            // Close the modal.
-            await UITest.KeyInput(Key.Tab, Key.Enter);
-            await UITest.AssertHasNoText(SandboxText.ModalTitle, SandboxText.SmallModalText);
+            // Close the modal via Escape so ShowModalAsync<string?> resolves to null.
+            await UITest.KeyInput(Key.Tab, Key.Escape);
+            await UITest.AssertHasNoText(SandboxText.ModalTitle, SandboxText.SmallModalText,
+                SandboxText.ModalConfirmedStatus);
+            await UITest.AssertHasText(SandboxText.ModalCancelledStatus);
 
             await SecondModal_FullScreen_OpensClosesAndRestoresFocus();
         }
@@ -64,6 +67,7 @@ namespace Consolonia.Sandbox.Tests
             await UITest.KeyInput(Key.Tab);
             await UITest.KeyInput(Key.Escape);
             await UITest.AssertHasNoText(SandboxText.Modal2Title, SandboxText.FullScreenModalText);
+            await UITest.AssertHasText(SandboxText.ModalCancelledStatus);
 
             // The background text is visible again once the full-screen modal is gone.
             await UITest.AssertHasText(SandboxText.BackgroundWelcome, SandboxText.DescriptionFirstLine);
@@ -73,6 +77,10 @@ namespace Consolonia.Sandbox.Tests
             await UITest.KeyInput(Key.Enter);
             await UITest.AssertHasText(SandboxText.Modal2Title, SandboxText.FullScreenModalText);
             await UITest.AssertHasNoText(SandboxText.SmallModalText);
+
+            await UITest.KeyInput(Key.Tab, Key.Enter);
+            await UITest.AssertHasNoText(SandboxText.Modal2Title, SandboxText.FullScreenModalText);
+            await UITest.AssertHasText(SandboxText.ModalConfirmedStatus);
         }
     }
 }

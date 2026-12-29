@@ -19,13 +19,21 @@ namespace Consolonia.Sandbox
         private async void OnShowModalClick(object sender, RoutedEventArgs e)
         {
             var modal = new SampleModal();
-            await modal.ShowModalAsync(this);
+            string? result = await modal.ShowModalAsync<string?>(this);
+            SetResultStatus(result != null);
         }
 
         private async void OnShowModalClick2(object? sender, RoutedEventArgs e)
         {
             var modal = new SampleModal2();
-            await modal.ShowModalAsync(this);
+            bool confirmed = await modal.ShowModalAsync<bool>(this);
+            SetResultStatus(confirmed);
+        }
+
+        private void SetResultStatus(bool confirmed)
+        {
+            this.FindControl<TextBlock>("ModalResultText")!.Text =
+                confirmed ? SandboxText.ModalConfirmedStatus : SandboxText.ModalCancelledStatus;
         }
     }
 }

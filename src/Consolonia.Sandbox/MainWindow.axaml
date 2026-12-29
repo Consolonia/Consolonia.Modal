@@ -13,8 +13,13 @@
         <Button Content="{x:Static local:SandboxText.ShowModalButton}"
                 Click="OnShowModalClick"
                 HorizontalAlignment="Center" />
-        <Button Content="{x:Static local:SandboxText.ShowModal2Button}"
-                Click="OnShowModalClick2"
-                HorizontalAlignment="Center" />
+        <StackPanel Orientation="Horizontal"
+                    Spacing="2"
+                    HorizontalAlignment="Center">
+            <Button Content="{x:Static local:SandboxText.ShowModal2Button}"
+                    Click="OnShowModalClick2" />
+            <TextBlock x:Name="ModalResultText"
+                       VerticalAlignment="Center" />
+        </StackPanel>
     </StackPanel>
 </Window>
